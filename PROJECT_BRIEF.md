@@ -42,7 +42,8 @@ ledger_tools, classifier_agent, policy_agent, reply_agent) · `prompts/*.md` · 
 - Evaluation tab shows the saved real run (`evals/last_run.json`, 8/10) without calling the AI.
 - `requirements.txt` pinned (streamlit 1.68.0, google-genai 3.8.0, python-dotenv 1.2.4).
 - Git repo initialised on `main`, first commit made; `.env`, `.claude/`, `cases.csv` ignored; secret scan clean.
-- **Not yet done:** GitHub repo not created/pushed; not deployed; deployed app not verified.
+- **GitHub:** public repo https://github.com/harshxdubey/refund-triage-agent (pushed, no secrets on it).
+- **Not yet done:** Streamlit Cloud deploy; deployed app not verified.
 - Hosted `cases.csv` is temporary (wiped on restart/sleep); a download button is provided.
 
 ## Evaluation (real run, 2026-12-20)
@@ -59,7 +60,7 @@ Classification **8/10**, end-to-end decision **8/10**, guard interventions 0.
 2. Make a new Gemini key before submitting (the current one was shown in a chat).
 3. `.env` may have a stray extra line; harmless.
 4. Record the Loom with the reserved live-demo ticket in `DEMO_GUIDE.md` (KC-4415, never run yet).
-5. Push to GitHub (GitHub CLI logged in as harshxdubey), deploy on share.streamlit.io with Python 3.12
+5. Deploy on share.streamlit.io from the GitHub repo with Python 3.12
    and secret `GEMINI_API_KEY` (use a NEW key), then test the live URL with a normal ticket (not KC-4415).
 6. Submit: Loom link + app/repo link. Due: was 8 Dec.
 
