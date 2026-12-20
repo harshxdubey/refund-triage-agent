@@ -1,7 +1,7 @@
 # Project brief — Payment & Refund Dispute Triage Agent
 
 _Paste this whole file into ChatGPT (or any AI) so it knows where the project stands._
-_Last updated: 2026-12-20_
+_Last updated: 2026-12-20 (deployment prep)_
 
 ## What it is
 A college project (Applied AI, Mesa School, mid-term: 7-minute Loom demo). A multi-agent AI
@@ -34,6 +34,17 @@ ledger_tools, classifier_agent, policy_agent, reply_agent) · `prompts/*.md` · 
 - Sample live run (KC-4405 double charge): R2 → refund ₹1,299, guard passed, 8.3 s.
 - `llm.py` retries automatically on rate limits (429/503); evals pause 25 s between tickets.
 
+## Deployment prep (2026-12-20)
+- `app.py` polished: 4 tabs (Triage · Evaluation results · Ledger & policy · How it works), sidebar, sample button.
+  Triage logic unchanged. Tested headless: no errors; live KC-4412 ticket → R8 inform, guard passed, 5.5 s.
+- Key loads from Streamlit Secrets (`GEMINI_API_KEY`) when deployed, `.env` locally.
+- Quota protection: 30 s cooldown and 10 complaints per visitor; 25 s gap and 40/hour app-wide.
+- Evaluation tab shows the saved real run (`evals/last_run.json`, 8/10) without calling the AI.
+- `requirements.txt` pinned (streamlit 1.68.0, google-genai 3.8.0, python-dotenv 1.2.4).
+- Git repo initialised on `main`, first commit made; `.env`, `.claude/`, `cases.csv` ignored; secret scan clean.
+- **Not yet done:** GitHub repo not created/pushed; not deployed; deployed app not verified.
+- Hosted `cases.csv` is temporary (wiped on restart/sleep); a download button is provided.
+
 ## Evaluation (real run, 2026-12-20)
 Classification **8/10**, end-to-end decision **8/10**, guard interventions 0.
 - **T07 FAIL**: ₹6,499 corporate order. The AI approved a full refund at 100% confidence, ignoring
@@ -48,7 +59,9 @@ Classification **8/10**, end-to-end decision **8/10**, guard interventions 0.
 2. Make a new Gemini key before submitting (the current one was shown in a chat).
 3. `.env` may have a stray extra line; harmless.
 4. Record the Loom with the reserved live-demo ticket in `DEMO_GUIDE.md` (KC-4415, never run yet).
-5. Submit: Loom link + project link (exclude `.env` and `.claude/`). Due: was 8 Dec.
+5. Push to GitHub (GitHub CLI logged in as harshxdubey), deploy on share.streamlit.io with Python 3.12
+   and secret `GEMINI_API_KEY` (use a NEW key), then test the live URL with a normal ticket (not KC-4415).
+6. Submit: Loom link + app/repo link. Due: was 8 Dec.
 
 ## Rules for any AI helping
 Keep code short and beginner-readable · reuse existing files · never invent ledger data, rules or
