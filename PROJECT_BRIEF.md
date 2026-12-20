@@ -1,7 +1,7 @@
 # Project brief — Payment & Refund Dispute Triage Agent
 
 _Paste this whole file into ChatGPT (or any AI) so it knows where the project stands._
-_Last updated: 2026-12-20 (deployed)_
+_Last updated: 2026-12-20 (deployed, UI redesign)_
 
 ## What it is
 A college project (Applied AI, Mesa School, mid-term: 7-minute Loom demo). A multi-agent AI
@@ -46,6 +46,8 @@ ledger_tools, classifier_agent, policy_agent, reply_agent) · `prompts/*.md` · 
 - **LIVE:** https://refund-triage-agent.streamlit.app (Streamlit Community Cloud, Python 3.12, key in app Secrets).
   Verified live: KC-4405 sample → R2, refund ₹1,299, guard passed, 19.9 s; Evaluation tab shows 8/10; Ledger & policy tab loads.
   Pushing to `main` on GitHub redeploys automatically.
+- UI redesigned (Apple/Microsoft style): light theme (`.streamlit/config.toml`), rounded cards, plain-English
+  labels, 4-step flow (message → what happened → safety check → reply). Same triage logic.
 - Hosted `cases.csv` is temporary (wiped on restart/sleep); a download button is provided.
 
 ## Evaluation (real run, 2026-12-20)
