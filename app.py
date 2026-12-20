@@ -120,14 +120,14 @@ with tab_triage:
         with st.container(border=True):
             st.markdown(f"#### {icon} :{colour}[{label}]"
                         + (f" · **₹{card['refund_amount']:,}**" if card["refund_amount"] else ""))
+            st.markdown(f"**Issue:** `{card['issue_label']}`")
             st.caption(f"Case {card['case_id']} · processed in {card['processing_time_seconds']} s")
 
-            m = st.columns(5)
+            m = st.columns(4)
             m[0].metric("Matched order", card["order_id"] or "Not verified")
-            m[1].metric("Issue", card["issue_label"].replace("_", " "))
-            m[2].metric("AI confidence", f"{card['confidence']:.0%}")
-            m[3].metric("Policy rule", card["rule_id"] or "None")
-            m[4].metric("Refund", f"₹{card['refund_amount']:,}")
+            m[1].metric("AI confidence", f"{card['confidence']:.0%}")
+            m[2].metric("Policy rule", card["rule_id"] or "None")
+            m[3].metric("Refund", f"₹{card['refund_amount']:,}")
 
             if card["guard_status"] == "passed":
                 st.success("Safety guard: all hard limits passed"
