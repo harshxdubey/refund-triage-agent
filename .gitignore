@@ -1,0 +1,13 @@
+# Secrets — never commit
+.env
+.streamlit/secrets.toml
+
+# Older unrelated project config
+.claude/
+
+# Local / generated
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+cases.csv
